@@ -1,6 +1,6 @@
 # Aadhya — Digital Wealth Advisory
 
-Aadhya is a conversational digital wealth advisor built for IDBI Bank's mobile app. It exists to solve a specific, narrower problem than "recommend better investments": Indian retail customers aren't failing to invest because they lack information — they avoid market-linked products for structural and psychological reasons (inertia, low financial literacy, inherited risk-aversion, and past product failures that ignored a customer's whole financial picture).
+Aadhya is a conversational digital wealth advisor built for IDBI Bank's mobile app. It exists to solve a specific, narrower problem than "recommend better investments": Lack of information is not the main reason that Indian retail customers do not invest. They avoid market-linked products because of habit, low financial literacy, and fear of risk. Past products also ignored the customer's full financial picture.
 
 Aadhya is built around a **trust-building sequence**, not a generic recommendation engine:
 
@@ -79,10 +79,10 @@ A `render.yaml` blueprint at the repo root defines both services:
 3. On the backend service, set `LLM_API_KEY` (your Groq key) — it's marked `sync: false` in the blueprint so Render won't ask for it in the repo, only in the dashboard.
 4. Once both services have deployed, check their actual assigned URLs (they may differ from the `*.onrender.com` defaults in `render.yaml` if those names were taken):
    - Update `CORS_ORIGINS` on the **backend** service to the frontend's real URL.
-   - Update `NEXT_PUBLIC_API_URL` on the **frontend** service to the backend's real URL, then trigger a redeploy of the frontend (this variable is baked in at build time, so a redeploy is required after changing it).
+   - Set `NEXT_PUBLIC_API_URL` on the **frontend** service to the backend's real URL. Then deploy the frontend again, because the build stores this value.
 
-Note: SQLite lives on local disk and resets on every new deploy (Render's free-tier disk isn't persistent across deploys) — fine for a demo, not for production data.
+Note: SQLite uses the local disk. On Render's free tier, each new deploy erases it. This is acceptable for a demo, but not for production data.
 
 ## Data sourcing
 
-Every figure that represents a real-world fact (CPI, G-Sec yield, loan-to-value, historical drawdowns) is cited in code comments at its source, with an explicit note on whether it's a confirmed primary-source figure or a best-available secondary estimate. Where the PRD required a data point that wasn't available anywhere, the gap is flagged in code rather than filled with an invented number — for example, IDBI's actual loan-against-FD interest spread isn't publicly available, so that figure is clearly labeled illustrative and pending IDBI's own rate card.
+The code comments give the source of every real-world figure, such as CPI or G-Sec yield. They also say if the figure is from a primary source or is an estimate. If a figure is not public, the code marks it as an example. IDBI's interest spread for a loan against an FD is one such figure.
