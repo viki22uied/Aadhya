@@ -107,7 +107,7 @@ export default function Chat() {
         {llmDown && (
           <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
             Chat requires a language model (Ollama locally or Groq hosted) — neither is configured in
-            this environment right now, so replies aren't available. The tool-calling architecture
+            this environment right now, so replies aren&apos;t available. The tool-calling architecture
             underneath is wired and tested; see /onboarding and /allocation for the live data directly.
           </div>
         )}

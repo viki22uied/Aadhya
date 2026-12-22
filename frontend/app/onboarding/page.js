@@ -191,7 +191,7 @@ export default function Onboarding() {
                   ({fd.post_tax_reality.real_annual_yield_percent}%/yr).
                 </p>
                 <InfoDisclosure>
-                  Tax at your {snapshot.tax_slab_percent}% slab (not the 10% TDS rate — that's just
+                  Tax at your {snapshot.tax_slab_percent}% slab (not the 10% TDS rate — that&apos;s just
                   withholding, your real liability is your slab rate). Inflation assumption: All-India
                   CPI YoY, {fd.post_tax_reality.cpi_yoy_assumption_percent}%, MoSPI press release, May
                   2026 (released 2026-06-12).
@@ -208,10 +208,10 @@ export default function Onboarding() {
                 </p>
                 <InfoDisclosure>
                   Max amount uses a {fd.loan_offer.ltv_percent}% loan-to-value, sourced from
-                  Policybazaar/BankBazaar aggregator data on IDBI's overdraft-against-FD product (not
+                  Policybazaar/BankBazaar aggregator data on IDBI&apos;s overdraft-against-FD product (not
                   independently confirmed on idbi.bank.in). Rate range is FD rate + 1–2%, a general
                   market range (RBI FAQ, Paisabazaar, BankBazaar) — not an IDBI-specific figure, pending
-                  IDBI's confirmed rate card.
+                  IDBI&apos;s confirmed rate card.
                 </InfoDisclosure>
 
                 <LoanDrawSlider
@@ -331,10 +331,10 @@ export default function Onboarding() {
                 gold&quot; — it&apos;s the safer, regulated way in.
               </p>
               <InfoDisclosure>
-                SEBI publicly cautioned (8 Nov 2025) that digital gold/e-gold products aren't regulated
+                SEBI publicly cautioned (8 Nov 2025) that digital gold/e-gold products aren&apos;t regulated
                 by SEBI or RBI and have no formal grievance redressal — so this uses SEBI-regulated Gold
                 ETFs instead. Price shown ({inr(gold.current_price_per_gram_inr)}/gram) is demo data, not
-                a live market feed; distribution partner pending IDBI's brokerage tie-up.
+                a live market feed; distribution partner pending IDBI&apos;s brokerage tie-up.
               </InfoDisclosure>
 
               <div className="mt-3 flex gap-2">
